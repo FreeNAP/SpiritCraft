@@ -1,0 +1,24 @@
+# Build
+target/
+*.jar
+*.class
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.project
+.classpath
+*.swp
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Maven
+dependency-reduced-pom.xml
+
+# Player data (runtime)
+playerdata/
+soildata/

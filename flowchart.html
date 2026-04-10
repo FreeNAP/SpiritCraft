@@ -1,0 +1,1415 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SpiritCraft - 业务流程图</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+<style>
+  :root {
+    /* MD3 Color Tokens - Dark theme with cultivation aesthetic */
+    --md-sys-color-primary: #A8C7FA;
+    --md-sys-color-on-primary: #062E6F;
+    --md-sys-color-primary-container: #17458A;
+    --md-sys-color-on-primary-container: #D3E3FD;
+    --md-sys-color-secondary: #BCC7DC;
+    --md-sys-color-on-secondary: #263141;
+    --md-sys-color-secondary-container: #3C4758;
+    --md-sys-color-on-secondary-container: #D8E3F8;
+    --md-sys-color-tertiary: #D6BEE4;
+    --md-sys-color-on-tertiary: #3A2647;
+    --md-sys-color-tertiary-container: #523D5F;
+    --md-sys-color-on-tertiary-container: #F2DAFF;
+    --md-sys-color-surface: #111318;
+    --md-sys-color-surface-dim: #111318;
+    --md-sys-color-surface-container-lowest: #0C0E13;
+    --md-sys-color-surface-container-low: #191C20;
+    --md-sys-color-surface-container: #1D2024;
+    --md-sys-color-surface-container-high: #282A2F;
+    --md-sys-color-surface-container-highest: #33353A;
+    --md-sys-color-on-surface: #E2E2E9;
+    --md-sys-color-on-surface-variant: #C4C6D0;
+    --md-sys-color-outline: #8E9099;
+    --md-sys-color-outline-variant: #44474F;
+    --md-sys-color-error: #FFB4AB;
+    --md-sys-color-on-error: #690005;
+
+    /* Module Colors */
+    --color-crop: #81C784;
+    --color-crop-bg: rgba(129,199,132,0.12);
+    --color-farm: #FFD54F;
+    --color-farm-bg: rgba(255,213,79,0.12);
+    --color-alchemy: #CE93D8;
+    --color-alchemy-bg: rgba(206,147,216,0.12);
+    --color-item: #90CAF9;
+    --color-item-bg: rgba(144,202,249,0.12);
+    --color-gui: #FFAB91;
+    --color-gui-bg: rgba(255,171,145,0.12);
+    --color-soil: #A1887F;
+    --color-soil-bg: rgba(161,136,127,0.12);
+
+    --md-sys-shape-corner-medium: 12px;
+    --md-sys-shape-corner-large: 16px;
+    --md-sys-shape-corner-extra-large: 28px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Noto Sans SC', sans-serif;
+    background: var(--md-sys-color-surface);
+    color: var(--md-sys-color-on-surface);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── Top App Bar ── */
+  .top-bar {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--md-sys-color-surface-container);
+    border-bottom: 1px solid var(--md-sys-color-outline-variant);
+    padding: 16px 24px;
+    display: flex; align-items: center; gap: 16px;
+  }
+  .top-bar h1 {
+    font-size: 22px; font-weight: 500;
+    color: var(--md-sys-color-on-surface);
+  }
+  .top-bar .subtitle {
+    font-size: 14px; color: var(--md-sys-color-on-surface-variant);
+    margin-left: auto;
+  }
+
+  /* ── Navigation Tabs ── */
+  .nav-tabs {
+    display: flex; gap: 0;
+    background: var(--md-sys-color-surface-container);
+    padding: 0 16px;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--md-sys-color-outline-variant);
+  }
+  .nav-tab {
+    padding: 12px 24px;
+    font-size: 14px; font-weight: 500;
+    color: var(--md-sys-color-on-surface-variant);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+    user-select: none;
+  }
+  .nav-tab:hover {
+    background: var(--md-sys-color-surface-container-high);
+    color: var(--md-sys-color-on-surface);
+  }
+  .nav-tab.active {
+    color: var(--md-sys-color-primary);
+    border-bottom-color: var(--md-sys-color-primary);
+  }
+
+  /* ── Page Sections ── */
+  .page-section {
+    display: none;
+    padding: 24px;
+    max-width: 1400px;
+    margin: 0 auto;
+    animation: fadeIn 0.3s ease;
+  }
+  .page-section.active { display: block; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── Section Headers ── */
+  .section-header {
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--md-sys-color-outline-variant);
+  }
+  .section-header .icon-circle {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px;
+  }
+  .section-header h2 {
+    font-size: 28px; font-weight: 500;
+  }
+  .section-header p {
+    font-size: 14px;
+    color: var(--md-sys-color-on-surface-variant);
+  }
+
+  /* ── Flow Container ── */
+  .flow-container {
+    display: flex; flex-direction: column;
+    gap: 16px;
+    position: relative;
+  }
+
+  /* ── Flow Row ── */
+  .flow-row {
+    display: flex; align-items: stretch; gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  /* ── Flow Card (MD3 Filled Card) ── */
+  .flow-card {
+    background: var(--md-sys-color-surface-container);
+    border-radius: var(--md-sys-shape-corner-large);
+    padding: 20px;
+    flex: 1;
+    min-width: 220px;
+    border: 1px solid var(--md-sys-color-outline-variant);
+    transition: all 0.2s;
+    position: relative;
+  }
+  .flow-card:hover {
+    border-color: var(--md-sys-color-outline);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+  .flow-card .card-header {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 12px;
+  }
+  .flow-card .card-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .flow-card .card-title {
+    font-size: 16px; font-weight: 500;
+  }
+  .flow-card .card-body {
+    font-size: 13px;
+    color: var(--md-sys-color-on-surface-variant);
+  }
+  .flow-card .card-body ul {
+    list-style: none; padding: 0;
+  }
+  .flow-card .card-body li {
+    padding: 3px 0;
+    display: flex; align-items: flex-start; gap: 6px;
+  }
+  .flow-card .card-body li::before {
+    content: ''; display: inline-block;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    margin-top: 7px; flex-shrink: 0;
+  }
+
+  /* ── Module Color Classes ── */
+  .mod-crop .card-icon { background: var(--color-crop-bg); color: var(--color-crop); }
+  .mod-crop .card-body li::before { background: var(--color-crop); }
+  .mod-crop .card-title { color: var(--color-crop); }
+
+  .mod-farm .card-icon { background: var(--color-farm-bg); color: var(--color-farm); }
+  .mod-farm .card-body li::before { background: var(--color-farm); }
+  .mod-farm .card-title { color: var(--color-farm); }
+
+  .mod-alchemy .card-icon { background: var(--color-alchemy-bg); color: var(--color-alchemy); }
+  .mod-alchemy .card-body li::before { background: var(--color-alchemy); }
+  .mod-alchemy .card-title { color: var(--color-alchemy); }
+
+  .mod-item .card-icon { background: var(--color-item-bg); color: var(--color-item); }
+  .mod-item .card-body li::before { background: var(--color-item); }
+  .mod-item .card-title { color: var(--color-item); }
+
+  .mod-gui .card-icon { background: var(--color-gui-bg); color: var(--color-gui); }
+  .mod-gui .card-body li::before { background: var(--color-gui); }
+  .mod-gui .card-title { color: var(--color-gui); }
+
+  .mod-soil .card-icon { background: var(--color-soil-bg); color: var(--color-soil); }
+  .mod-soil .card-body li::before { background: var(--color-soil); }
+  .mod-soil .card-title { color: var(--color-soil); }
+
+  /* ── Arrow Connectors ── */
+  .flow-arrow {
+    display: flex; align-items: center; justify-content: center;
+    padding: 4px 0;
+    color: var(--md-sys-color-outline);
+    font-size: 20px;
+  }
+  .flow-arrow.horizontal {
+    writing-mode: horizontal-tb;
+    padding: 0; align-self: center;
+    min-width: 32px; flex: 0;
+  }
+  .flow-arrow .material-symbols-outlined {
+    font-size: 28px;
+  }
+
+  /* ── Formula Box ── */
+  .formula-box {
+    background: var(--md-sys-color-surface-container-highest);
+    border-radius: var(--md-sys-shape-corner-medium);
+    padding: 16px 20px;
+    font-family: 'Cascadia Code', 'Fira Code', monospace;
+    font-size: 13px;
+    color: var(--md-sys-color-primary);
+    border-left: 4px solid var(--md-sys-color-primary);
+    line-height: 1.8;
+    white-space: pre-wrap;
+    margin: 8px 0;
+  }
+
+  /* ── Tag Chips ── */
+  .chip-row {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    margin-top: 8px;
+  }
+  .chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 4px 12px;
+    border-radius: 8px;
+    font-size: 12px; font-weight: 500;
+    border: 1px solid var(--md-sys-color-outline-variant);
+    color: var(--md-sys-color-on-surface-variant);
+  }
+
+  /* ── Grid Layout for Overview ── */
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+  }
+
+  /* ── Big Flow Diagram ── */
+  .big-flow {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    overflow-x: auto;
+    padding: 16px 0;
+  }
+  .big-flow .flow-card {
+    min-width: 180px; max-width: 200px;
+    flex: 0 0 auto;
+  }
+
+  /* ── GUI Layout Preview ── */
+  .gui-grid {
+    display: grid;
+    gap: 4px;
+    justify-content: center;
+    margin: 16px 0;
+  }
+  .gui-grid.g3x9 { grid-template-columns: repeat(9, 40px); }
+  .gui-grid.g5x9 { grid-template-columns: repeat(9, 40px); }
+  .gui-slot {
+    width: 40px; height: 40px;
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700;
+    border: 1px solid var(--md-sys-color-outline-variant);
+    background: var(--md-sys-color-surface-container-low);
+    color: var(--md-sys-color-on-surface-variant);
+  }
+  .gui-slot.deco { background: var(--md-sys-color-surface-container-lowest); color: var(--md-sys-color-outline); }
+  .gui-slot.func-a { background: var(--color-crop-bg); color: var(--color-crop); border-color: var(--color-crop); }
+  .gui-slot.func-b { background: var(--color-farm-bg); color: var(--color-farm); border-color: var(--color-farm); }
+  .gui-slot.func-c { background: var(--color-alchemy-bg); color: var(--color-alchemy); border-color: var(--color-alchemy); }
+  .gui-slot.func-d { background: var(--color-item-bg); color: var(--color-item); border-color: var(--color-item); }
+  .gui-slot.func-e { background: var(--color-gui-bg); color: var(--color-gui); border-color: var(--color-gui); }
+  .gui-slot.func-f { background: var(--color-soil-bg); color: var(--color-soil); border-color: var(--color-soil); }
+
+  /* ── Responsive ── */
+  @media (max-width: 768px) {
+    .flow-row { flex-direction: column; }
+    .flow-arrow.horizontal { display: none; }
+    .big-flow { flex-direction: column; }
+    .big-flow .flow-card { min-width: unset; max-width: unset; }
+  }
+
+  /* ── Step Number Badge ── */
+  .step-badge {
+    position: absolute; top: -8px; right: -8px;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--md-sys-color-primary);
+    color: var(--md-sys-color-on-primary);
+    font-size: 13px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* ── Divider ── */
+  .divider {
+    height: 1px;
+    background: var(--md-sys-color-outline-variant);
+    margin: 24px 0;
+  }
+
+  /* ── Subtitle ── */
+  .sub-title {
+    font-size: 18px; font-weight: 500;
+    margin: 20px 0 12px;
+    color: var(--md-sys-color-on-surface);
+  }
+  .sub-desc {
+    font-size: 13px;
+    color: var(--md-sys-color-on-surface-variant);
+    margin-bottom: 16px;
+  }
+
+  /* ── Table ── */
+  .md-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: var(--md-sys-shape-corner-medium);
+    overflow: hidden;
+    border: 1px solid var(--md-sys-color-outline-variant);
+    margin: 12px 0;
+  }
+  .md-table th {
+    background: var(--md-sys-color-surface-container-high);
+    padding: 12px 16px;
+    text-align: left;
+    font-size: 13px; font-weight: 500;
+    color: var(--md-sys-color-on-surface);
+  }
+  .md-table td {
+    padding: 10px 16px;
+    font-size: 13px;
+    color: var(--md-sys-color-on-surface-variant);
+    border-top: 1px solid var(--md-sys-color-outline-variant);
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ Top Bar ═══ -->
+<div class="top-bar">
+  <span class="material-symbols-outlined" style="color:var(--md-sys-color-primary)">eco</span>
+  <h1>SpiritCraft</h1>
+  <span class="subtitle">自定义种地与炼丹系统 — 业务流程图 v1.0</span>
+</div>
+
+<!-- ═══ Nav Tabs ═══ -->
+<div class="nav-tabs" id="navTabs">
+  <div class="nav-tab active" data-tab="overview">系统总览</div>
+  <div class="nav-tab" data-tab="crop">农作物系统</div>
+  <div class="nav-tab" data-tab="soil">土壤 / 肥料 / 工具</div>
+  <div class="nav-tab" data-tab="farming">种地成长</div>
+  <div class="nav-tab" data-tab="alchemy">炼丹系统</div>
+  <div class="nav-tab" data-tab="gui">GUI 界面</div>
+  <div class="nav-tab" data-tab="data">数据流</div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- TAB: 系统总览 -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="page-section active" id="tab-overview">
+  <div class="section-header">
+    <div class="icon-circle" style="background:var(--md-sys-color-primary-container);color:var(--md-sys-color-on-primary-container)">
+      <span class="material-symbols-outlined">hub</span>
+    </div>
+    <div>
+      <h2>系统总览</h2>
+      <p>四大核心模块及其交互关系</p>
+    </div>
+  </div>
+
+  <!-- 4 Module Cards -->
+  <div class="overview-grid">
+    <div class="flow-card mod-crop">
+      <div class="card-header">
+        <div class="card-icon"><span class="material-symbols-outlined">grass</span></div>
+        <div class="card-title">农作物系统</div>
+      </div>
+      <div class="card-body">
+        <ul>
+          <li>4 种生长类型（单格 / 竖向 / 藤蔓 / 依附）</li>
+          <li>自定义种子、作物、生长阶段</li>
+          <li>土壤 + 肥料 + 工具联动</li>
+          <li>左键一次性 / 右键留种收获</li>
+          <li>现实时间生长，仅加载区块有效</li>
+        </ul>
+        <div class="chip-row">
+          <span class="chip">crop-system</span>
+          <span class="chip">single_stage</span>
+          <span class="chip">vertical_stack</span>
+          <span class="chip">vine_fruit</span>
+          <span class="chip">attached_side</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow-card mod-farm">
+      <div class="card-header">
+        <div class="card-icon"><span class="material-symbols-outlined">trending_up</span></div>
+        <div class="card-title">种地成长系统</div>
+      </div>
+      <div class="card-body">
+        <ul>
+          <li>种地经验（播种 + 收获）</li>
+          <li>种地等级（线性，每级加成）</li>
+          <li>种地境界（阶段突破，消耗物品）</li>
+          <li>解锁高阶土壤 / 肥料 / 灵植</li>
+          <li>提高留种率、品质率、生长速度</li>
+        </ul>
+        <div class="chip-row">
+          <span class="chip">farming-progression</span>
+          <span class="chip">一品灵农</span>
+          <span class="chip">二品灵农</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow-card mod-alchemy">
+      <div class="card-header">
+        <div class="card-icon"><span class="material-symbols-outlined">science</span></div>
+        <div class="card-title">炼丹系统</div>
+      </div>
+      <div class="card-body">
+        <ul>
+          <li>丹方 → 丹炉 → 丹火 → 材料 → 产出</li>
+          <li>成丹率 / 品质系统（凡~绝品）</li>
+          <li>炼丹经验 / 等级 / 境界</li>
+          <li>失败产出药渣</li>
+          <li>丹药可作为 BUFF / 突破材料</li>
+        </ul>
+        <div class="chip-row">
+          <span class="chip">alchemy-system</span>
+          <span class="chip">一品丹师</span>
+          <span class="chip">二品丹师</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow-card mod-item">
+      <div class="card-header">
+        <div class="card-icon"><span class="material-symbols-outlined">inventory_2</span></div>
+        <div class="card-title">内置物品库 + GUI</div>
+      </div>
+      <div class="card-body">
+        <ul>
+          <li>9 大分类统一索引</li>
+          <li>管理员检索 + 一键获取</li>
+          <li>图鉴系统（9 类图鉴页）</li>
+          <li>仓库系统（按类存储，无限翻页）</li>
+          <li>自动拾取权限 + 指令开关</li>
+        </ul>
+        <div class="chip-row">
+          <span class="chip">item-library</span>
+          <span class="chip">GUI</span>
+          <span class="chip">MiniMessage</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Module Interaction -->
+  <div class="sub-title">模块交互关系</div>
+  <div class="big-flow">
+    <div class="flow-card mod-crop" style="text-align:center">
+      <div class="card-icon" style="margin:0 auto 8px"><span class="material-symbols-outlined">grass</span></div>
+      <div class="card-title" style="font-size:14px">种植作物</div>
+      <div class="card-body" style="font-size:12px">播种 → 生长 → 收获</div>
+    </div>
+    <div class="flow-arrow horizontal"><span class="material-symbols-outlined">arrow_forward</span></div>
+    <div class="flow-card mod-farm" style="text-align:center">
+      <div class="card-icon" style="margin:0 auto 8px"><span class="material-symbols-outlined">trending_up</span></div>
+      <div class="card-title" style="font-size:14px">获得经验</div>
+      <div class="card-body" style="font-size:12px">升级 → 突破境界</div>
+    </div>
+    <div class="flow-arrow horizontal"><span class="material-symbols-outlined">arrow_forward</span></div>
+    <div class="flow-card mod-crop" style="text-align:center">
+      <div class="card-icon" style="margin:0 auto 8px"><span class="material-symbols-outlined">lock_open</span></div>
+      <div class="card-title" style="font-size:14px">解锁内容</div>
+      <div class="card-body" style="font-size:12px">高阶灵土 / 灵植 / 肥料</div>
+    </div>
+    <div class="flow-arrow horizontal"><span class="material-symbols-outlined">arrow_forward</span></div>
+    <div class="flow-card mod-alchemy" style="text-align:center">
+      <div class="card-icon" style="margin:0 auto 8px"><span class="material-symbols-outlined">science</span></div>
+      <div class="card-title" style="font-size:14px">炼丹</div>
+      <div class="card-body" style="font-size:12px">作物 → 材料 → 丹药</div>
+    </div>
+    <div class="flow-arrow horizontal"><span class="material-symbols-outlined">arrow_forward</span></div>
+    <div class="flow-card mod-gui" style="text-align:center">
+      <div class="card-icon" style="margin:0 auto 8px"><span class="material-symbols-outlined">auto_awesome</span></div>
+      <div class="card-title" style="font-size:14px">丹药用途</div>
+      <div class="card-body" style="font-size:12px">BUFF / 突破材料 / 交易</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+  <div class="sub-title">技术栈</div>
+  <table class="md-table">
+    <thead><tr><th>依赖</th><th>版本</th><th>用途</th></tr></thead>
+    <tbody>
+      <tr><td>Paper</td><td>1.21.1</td><td>服务端核心</td></tr>
+      <tr><td>Java</td><td>21</td><td>编译 + 运行</td></tr>
+      <tr><td>MythicMobs</td><td>5.11.0</td><td>物品创建源</td></tr>
+      <tr><td>NeigeItems</td><td>1.21.128</td><td>物品创建源</td></tr>
+      <tr><td>AttributePlus</td><td>3.3.3.3</td><td>属性附加接口</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- TAB: 农作物系统 -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="page-section" id="tab-crop">
+  <div class="section-header">
+    <div class="icon-circle" style="background:var(--color-crop-bg);color:var(--color-crop)">
+      <span class="material-symbols-outlined">grass</span>
+    </div>
+    <div>
+      <h2>农作物系统</h2>
+      <p>crop-system — 种子 → 生长 → 收获 全流程</p>
+    </div>
+  </div>
+
+  <!-- Growth Types -->
+  <div class="sub-title">四种生长类型</div>
+  <div class="flow-row">
+    <div class="flow-card mod-crop">
+      <div class="card-header">
+        <div class="card-icon"><span class="material-symbols-outlined">grid_on</span></div>
+        <div class="card-title">single_stage</div>
+      </div>
+      <div class="card-body">
+        普通单格，多阶段生长<br>
+        成熟后模型变化<br>
+        <span style="color:var(--md-sys-color-outline)">小麦 / 胡萝卜 / 灵草…</span>
+      </div>
+    </div>
+    <div class="flow-card mod-crop">
+      <div class="card-header">
+        <div class="card-icon"><span class="material-symbols-outlined">height</span></div>
+        <div class="card-title">vertical_stack</div>
+      </div>
+      <div class="card-body">
+        竖向向上生长<br>
+        可配最大高度<br>
+        <span style="color:var(--md-sys-color-outline)">甘蔗 / 竹子…</span>
+      </div>
+    </div>
+    <div class="flow-card mod-crop">
+      <div class="card-header">
+        <div class="card-icon"><span class="material-symbols-outlined">share</span></div>
+        <div class="card-title">vine_fruit</div>
+      </div>
+      <div class="card-body">
+        茎生长 → 周围结果<br>
+        收果不破茎<br>
+        <span style="color:var(--md-sys-color-outline)">西瓜 / 南瓜…</span>
+      </div>
+    </div>
+    <div class="flow-card mod-crop">
+      <div class="card-header">
+        <div class="card-icon"><span class="material-symbols-outlined">vertical_align_center</span></div>
+        <div class="card-title">attached_side</div>
+      </div>
+      <div class="card-body">
+        依附方块侧面<br>
+        需要支撑方块类型<br>
+        <span style="color:var(--md-sys-color-outline)">可可豆…</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Main Flow: Planting -->
+  <div class="sub-title">种植 → 生长 → 收获 全流程</div>
+  <div class="flow-container">
+    <!-- Step 1 -->
+    <div class="flow-row">
+      <div class="flow-card mod-crop">
+        <span class="step-badge" style="background:var(--color-crop)">1</span>
+        <div class="card-header">
+          <div class="card-icon"><span class="material-symbols-outlined">touch_app</span></div>
+          <div class="card-title">玩家右键播种</div>
+        </div>
+        <div class="card-body">
+          <ul>
+            <li>手持种子右键自定义土壤</li>
+            <li>检查土壤类型是否匹配</li>
+            <li>检查玩家种地境界是否足够</li>
+            <li>消耗种子，写入土壤作物数据</li>
+          </ul>
+        </div>
+      </div>
+      <div class="flow-arrow horizontal"><span class="material-symbols-outlined">arrow_forward</span></div>
+      <div class="flow-card mod-crop">
+        <span class="step-badge" style="background:var(--color-crop)">2</span>
+        <div class="card-header">
+          <div class="card-icon"><span class="material-symbols-outlined">checklist</span></div>
+          <div class="card-title">环境检测</div>
+        </div>
+        <div class="card-body">
+          <ul>
+            <li>湿润状态（检测半径内水源）</li>
+            <li>光照等级 ≥ 最低要求</li>
+            <li>上方是否为空气</li>
+            <li>支撑方块类型检查</li>
+            <li>世界白/黑名单</li>
+          </ul>
+        </div>
+      </div>
+      <div class="flow-arrow horizontal"><span class="material-symbols-outlined">arrow_forward</span></div>
+      <div class="flow-card mod-crop">
+        <span class="step-badge" style="background:var(--color-crop)">3</span>
+        <div class="card-header">
+          <div class="card-icon"><span class="material-symbols-outlined">timer</span></div>
+          <div class="card-title">计算生长时间</div>
+        </div>
+        <div class="card-body">
+          <div class="formula-box">实际时间 = 基础时间 / 总倍率
+总倍率 = 1.0
+  + 土壤加成
+  + 肥料加成
+  + 等级加成
+  + 境界加成
+上限 = 5.0 (500%)</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow-arrow"><span class="material-symbols-outlined">arrow_downward</span></div>
+
+    <!-- Step 2 row -->
+    <div class="flow-row">
+      <div class="flow-card mod-crop">
+        <span class="step-badge" style="background:var(--color-crop)">4</span>
+        <div class="card-header">
+          <div class="card-icon"><span class="material-symbols-outlined">update</span></div>
+          <div class="card-title">生长推进</div>
+        </div>
+        <div class="card-body">
+          <ul>
+            <li>仅在玩家加载区块时生效</li>
+            <li>使用现实时间推进</li>
+            <li>按阶段更新方块外观</li>
+            <li>竖向类型逐层增高</li>
+            <li>藤蔓类型茎 → 果分离生长</li>
+          </ul>
+        </div>
+      </div>
+      <div class="flow-arrow horizontal"><span class="material-symbols-outlined">arrow_forward</span></div>
+      <div class="flow-card mod-crop">
+        <span class="step-badge" style="background:var(--color-crop)">5</span>
+        <div class="card-header">
+          <div class="card-icon"><span class="material-symbols-outlined">check_circle</span></div>
+          <div class="card-title">作物成熟</div>
+        </div>
+        <div class="card-body">
+          <ul>
+            <li>方块模型/材质变化为成熟状态</li>
+            <li>ActionBar 显示 "100% (可以收获)"</li>
+            <li>等待玩家操作</li>
+          </ul>
+        </div>
+      </div>
+      <div class="flow-arrow horizontal"><span class="material-symbols-outlined">arrow_forward</span></div>
+      <div class="flow-card mod-crop">
+        <span class="step-badge" style="background:var(--color-crop)">6</span>
+        <div class="card-header">
+          <div class="card-icon"><span class="material-symbols-outlined">agriculture</span></div>
+          <div class="card-title">收获分支</div>
+        </div>
+        <div class="card-body">
+          <strong style="color:var(--color-crop)">左键收获：</strong><br>
+          破坏作物 → 掉落结算 → 不保留<br><br>
+          <strong style="color:var(--color-crop)">右键留种收获：</strong><br>
+          计算留种率 → 成功则退回阶段 → 失败则消失<br>
+          <div class="formula-box">留种率 = 基础率 + 境界加成 + 工具加成
+例: 70% + 10% + 5% = 85%
+100% = 永远留种</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow-arrow"><span class="material-symbols-outlined">arrow_downward</span></div>
+
+    <!-- Step 3 row: rewards -->
+    <div class="flow-row">
+      <div class="flow-card mod-farm">
+        <span class="step-badge" style="background:var(--color-farm)">7</span>
+        <div class="card-header">
+          <div class="card-icon"><span class="material-symbols-outlined">stars</span></div>
+          <div class="card-title">掉落结算</div>
+        </div>
+        <div class="card-body">
+          <ul>
+            <li>基础掉落物（配置表）</li>
+            <li>品质随机（凡品~绝品）</li>
+            <li>土壤品质加成</li>
+            <li>肥料产量/品质加成</li>
+            <li>工具掉落倍率/翻倍加成</li>
+          </ul>
+        </div>
+      </div>
+      <div class="flow-arrow horizontal"><span class="material-symbols-outlined">arrow_forward</span></div>
+      <div class="flow-card mod-farm">
+        <span class="step-badge" style="background:var(--color-farm)">8</span>
+        <div class="card-header">
+          <div class="card-icon"><span class="material-symbols-outlined">military_tech</span></div>
+          <div class="card-title">经验结算</div>
+        </div>
+        <div class="card-body">
+          <ul>
+            <li>播种经验</li>
+            <li>收获经验（受品质影响）</li>
+            <li>工具经验加成</li>
+            <li>肥料更新（次数-1 或永久）</li>
+          </ul>
+        </div>
+      </div>
+      <div class="flow-arrow horizontal"><span class="material-symbols-outlined">arrow_forward</span></div>
+      <div class="flow-card mod-item">
+        <span class="step-badge" style="background:var(--color-item)">9</span>
+        <div class="card-header">
+          <div class="card-icon"><span class="material-symbols-outlined">inventory</span></div>
+          <div class="card-title">物品进入</div>
+        </div>
+        <div class="card-body">
+          <ul>
+            <li>自动拾取开启 → 进仓库</li>
+            <li>自动拾取关闭 → 掉落地面</li>
+            <li>仓库按分类存储，64/格</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- TAB: 土壤 / 肥料 / 工具 -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="page-section" id="tab-soil">
+  <div class="section-header">
+    <div class="icon-circle" style="background:var(--color-soil-bg);color:var(--color-soil)">
+      <span class="material-symbols-outlined">landscape</span>
+    </div>
+    <div>
+      <h2>土壤 / 肥料 / 工具</h2>
+      <p>作物生长的三大环境要素</p>
+    </div>
+  </div>
+
+  <!-- Soil -->
+  <div class="sub-title">土壤系统</div>
+  <div class="flow-row">
+    <div class="flow-card mod-soil">
+      <div class="card-header">
+        <div class="card-icon"><span class="material-symbols-outlined">grid_view</span></div>
+        <div class="card-title">三种土壤类型</div>
+      </div>
+      <div class="card-body">
+        <table class="md-table">
+          <thead><tr><th>类型</th><th>适用</th><th>暂用材质</th></tr></thead>
+          <tbody>
+            <tr><td>灵土</td><td>普通作物 / 藤蔓</td><td>FARMLAND</td></tr>
+            <tr><td>灵沙</td><td>仙人掌类</td><td>SAND</td></tr>
+            <tr><td>灵木</td><td>可可豆类</td><td>OAK_LOG</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="flow-card mod-soil">
+      <div class="card-header">
+        <div class="card-icon"><span class="material-symbols-outlined">diamond</span></div>
+        <div class="card-title">土壤品质</div>
+      </div>
+      <div class="card-body">
+        <table class="md-table">
+          <thead><tr><th>品质</th><th>效果</th></tr></thead>
+          <tbody>
+            <tr><td>下品</td><td>基础加成</td></tr>
+            <tr><td>中品</td><td>生长速度↑ 产量↑</td></tr>
+            <tr><td>上品</td><td>品质概率↑↑</td></tr>
+            <tr><td>极品</td><td>全面大幅加成</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="flow-card mod-soil">
+      <div class="card-header">
+        <div class="card-icon"><span class="material-symbols-outlined">database</span></div>
+        <div class="card-title">土壤状态数据</div>
+      </div>
+      <div class="card-body">
+        每格独立存储：
+        <ul>
+          <li>土壤名称 / 类型</li>
+          <li>湿润状态</li>
+          <li>肥料名称 / 剩余次数</li>
+          <li>作物名称 / 生长进度</li>
+        </ul>
+        <div class="formula-box">ActionBar 示例：
+上品灵土 | 类型:灵土 | 已湿润
+上品肥料 | 剩余次数:5次
+仙品灵草 | 33% (不可收获)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Fertilizer -->
+  <div class="sub-title">肥料系统</div>
+  <div class="flow-row">
+    <div class="flow-card mod-crop">
+      <div class="card-header">
+        <div class="card-icon"><span class="material-symbols-outlined">water_drop</span></div>
+        <div class="card-title">肥料效果</div>
+      </div>
+      <div class="card-body">
+        <ul>
+          <li>生长速度加成</li>
+          <li>产量加成</li>
+          <li>品质加成</li>
+          <li>留种成功率加成</li>
+        </ul>
+      </div>
+    </div>
+    <div class="flow-card mod-crop">
+      <div class="card-header">
+        <div class="card-icon"><span class="material-symbols-outlined">hourglass_bottom</span></div>
+        <div class="card-title">持续时间</div>
+      </div>
+      <div class="card-body">
+        <ul>
+          <li><strong>次数型</strong>：收获 N 次后失效</li>
+          <li><strong>永久型</strong>：直到土壤破坏</li>
+        </ul>
+      </div>
+    </div>
+    <div class="flow-card mod-crop">
+      <div class="card-header">
+        <div class="card-icon"><span class="material-symbols-outlined">rule</span></div>
+        <div class="card-title">叠加规则</div>
+      </div>
+      <div class="card-body">
+        <ul>
+          <li>同一土壤仅允许一种肥料</li>
+          <li>新肥料覆盖旧肥料</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Tools -->
+  <div class="sub-title">工具系统</div>
+  <div class="flow-card mod-farm" style="max-width:500px">
+    <div class="card-header">
+      <div class="card-icon"><span class="material-symbols-outlined">handyman</span></div>
+      <div class="card-title">工具属性加成</div>
+    </div>
+    <div class="card-body">
+      <table class="md-table">
+        <thead><tr><th>属性</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>掉落倍率加成</td><td>增加基础产量</td></tr>
+          <tr><td>掉落翻倍概率</td><td>概率双倍产出</td></tr>
+          <tr><td>收获经验加成</td><td>增加种地经验</td></tr>
+          <tr><td>品质掉落概率</td><td>提高高品质概率</td></tr>
+          <tr><td>留种成功率</td><td>提高右键留种几率</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- TAB: 种地成长 -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="page-section" id="tab-farming">
+  <div class="section-header">
+    <div class="icon-circle" style="background:var(--color-farm-bg);color:var(--color-farm)">
+      <span class="material-symbols-outlined">trending_up</span>
+    </div>
+    <div>
+      <h2>种地成长系统</h2>
+      <p>farming-progression — 经验 → 等级 → 境界 → 解锁</p>
+    </div>
+  </div>
+
+  <div class="big-flow">
+    <div class="flow-card mod-farm" style="text-align:center">
+      <span class="step-badge" style="background:var(--color-farm);color:#000">1</span>
+      <div class="card-icon" style="margin:0 auto 8px"><span class="material-symbols-outlined">agriculture</span></div>
+      <div class="card-title" style="font-size:14px">种植/收获</div>
+      <div class="card-body" style="font-size:12px">获得种地经验<br>不同品质不同XP</div>
+    </div>
+    <div class="flow-arrow horizontal"><span class="material-symbols-outlined">arrow_forward</span></div>
+    <div class="flow-card mod-farm" style="text-align:center">
+      <span class="step-badge" style="background:var(--color-farm);color:#000">2</span>
+      <div class="card-icon" style="margin:0 auto 8px"><span class="material-symbols-outlined">bar_chart</span></div>
+      <div class="card-title" style="font-size:14px">经验累积</div>
+      <div class="card-body" style="font-size:12px">Lv.1 (0/100)<br>→ Lv.10 (0/1000)</div>
+    </div>
+    <div class="flow-arrow horizontal"><span class="material-symbols-outlined">arrow_forward</span></div>
+    <div class="flow-card mod-farm" style="text-align:center">
+      <span class="step-badge" style="background:var(--color-farm);color:#000">3</span>
+      <div class="card-icon" style="margin:0 auto 8px"><span class="material-symbols-outlined">upgrade</span></div>
+      <div class="card-title" style="font-size:14px">等级提升</div>
+      <div class="card-body" style="font-size:12px">每级：生长速度↑<br>经验获取↑<br>每N级解锁作物</div>
+    </div>
+    <div class="flow-arrow horizontal"><span class="material-symbols-outlined">arrow_forward</span></div>
+    <div class="flow-card mod-farm" style="text-align:center">
+      <span class="step-badge" style="background:var(--color-farm);color:#000">4</span>
+      <div class="card-icon" style="margin:0 auto 8px"><span class="material-symbols-outlined">bolt</span></div>
+      <div class="card-title" style="font-size:14px">境界突破</div>
+      <div class="card-body" style="font-size:12px">达到等级门槛<br>消耗物品<br>有成功概率</div>
+    </div>
+    <div class="flow-arrow horizontal"><span class="material-symbols-outlined">arrow_forward</span></div>
+    <div class="flow-card mod-farm" style="text-align:center">
+      <span class="step-badge" style="background:var(--color-farm);color:#000">5</span>
+      <div class="card-icon" style="margin:0 auto 8px"><span class="material-symbols-outlined">lock_open</span></div>
+      <div class="card-title" style="font-size:14px">境界效果</div>
+      <div class="card-body" style="font-size:12px">解锁灵土/肥料/灵植<br>留种率↑ 品质↑<br>生长速度↑</div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="sub-title">突破流程详解</div>
+  <div class="flow-container">
+    <div class="flow-row">
+      <div class="flow-card mod-farm">
+        <div class="card-header">
+          <div class="card-icon"><span class="material-symbols-outlined">fact_check</span></div>
+          <div class="card-title">突破前置检查</div>
+        </div>
+        <div class="card-body">
+          <ul>
+            <li>种地等级达到要求（如 Lv.10）</li>
+            <li>持有所需物品（MM/NI/原版）</li>
+            <li>金币/点券足够（可选）</li>
+          </ul>
+        </div>
+      </div>
+      <div class="flow-arrow horizontal"><span class="material-symbols-outlined">arrow_forward</span></div>
+      <div class="flow-card mod-farm">
+        <div class="card-header">
+          <div class="card-icon"><span class="material-symbols-outlined">casino</span></div>
+          <div class="card-title">概率计算</div>
+        </div>
+        <div class="card-body">
+          <div class="formula-box">突破成功率 = 基础概率
+  + 丹药加成(可选)
+  + 其他加成</div>
+        </div>
+      </div>
+      <div class="flow-arrow horizontal"><span class="material-symbols-outlined">arrow_forward</span></div>
+      <div class="flow-card mod-farm">
+        <div class="card-header">
+          <div class="card-icon"><span class="material-symbols-outlined">swap_vert</span></div>
+          <div class="card-title">结果</div>
+        </div>
+        <div class="card-body">
+          <strong style="color:#81C784">成功：</strong>进入新境界<br>
+          一品灵农 → 二品灵农<br><br>
+          <strong style="color:var(--md-sys-color-error)">失败：</strong>消耗材料<br>
+          可配置惩罚（可选）
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- TAB: 炼丹系统 -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="page-section" id="tab-alchemy">
+  <div class="section-header">
+    <div class="icon-circle" style="background:var(--color-alchemy-bg);color:var(--color-alchemy)">
+      <span class="material-symbols-outlined">science</span>
+    </div>
+    <div>
+      <h2>炼丹系统</h2>
+      <p>alchemy-system — 丹方 → 丹炉 → 丹火 → 材料 → 成丹</p>
+    </div>
+  </div>
+
+  <!-- Main Flow -->
+  <div class="sub-title">炼丹主流程</div>
+  <div class="flow-container">
+    <div class="flow-row">
+      <div class="flow-card mod-alchemy">
+        <span class="step-badge" style="background:var(--color-alchemy);color:#000">1</span>
+        <div class="card-header">
+          <div class="card-icon"><span class="material-symbols-outlined">menu_book</span></div>
+          <div class="card-title">选择丹方</div>
+        </div>
+        <div class="card-body">
+          <ul>
+            <li>从已学会的丹方中选择</li>
+            <li>查看所需材料清单</li>
+            <li>查看基础成丹率</li>
+          </ul>
+        </div>
+      </div>
+      <div class="flow-arrow horizontal"><span class="material-symbols-outlined">arrow_forward</span></div>
+      <div class="flow-card mod-alchemy">
+        <span class="step-badge" style="background:var(--color-alchemy);color:#000">2</span>
+        <div class="card-header">
+          <div class="card-icon"><span class="material-symbols-outlined">local_fire_department</span></div>
+          <div class="card-title">准备丹炉 + 丹火</div>
+        </div>
+        <div class="card-body">
+          <ul>
+            <li>丹炉：提供成功率加成</li>
+            <li>丹火：提供成功率 + 品质加成</li>
+            <li>高级丹炉/丹火需境界解锁</li>
+          </ul>
+        </div>
+      </div>
+      <div class="flow-arrow horizontal"><span class="material-symbols-outlined">arrow_forward</span></div>
+      <div class="flow-card mod-alchemy">
+        <span class="step-badge" style="background:var(--color-alchemy);color:#000">3</span>
+        <div class="card-header">
+          <div class="card-icon"><span class="material-symbols-outlined">backpack</span></div>
+          <div class="card-title">投入材料</div>
+        </div>
+        <div class="card-body">
+          <ul>
+            <li>GUI 中放入所需材料</li>
+            <li>系统自动匹配丹方</li>
+            <li>材料不足 → 无法炼制</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="flow-arrow"><span class="material-symbols-outlined">arrow_downward</span></div>
+
+    <div class="flow-row">
+      <div class="flow-card mod-alchemy">
+        <span class="step-badge" style="background:var(--color-alchemy);color:#000">4</span>
+        <div class="card-header">
+          <div class="card-icon"><span class="material-symbols-outlined">calculate</span></div>
+          <div class="card-title">概率计算</div>
+        </div>
+        <div class="card-body">
+          <div class="formula-box">成丹率 = 丹方基础率
+  + 丹炉加成
+  + 丹火加成
+  + 炼丹等级加成
+  + 炼丹境界加成
+上限 = 80% (可配置)</div>
+        </div>
+      </div>
+      <div class="flow-arrow horizontal"><span class="material-symbols-outlined">arrow_forward</span></div>
+      <div class="flow-card mod-alchemy" style="flex:1.5">
+        <span class="step-badge" style="background:var(--color-alchemy);color:#000">5</span>
+        <div class="card-header">
+          <div class="card-icon"><span class="material-symbols-outlined">swap_vert</span></div>
+          <div class="card-title">产出结果</div>
+        </div>
+        <div class="card-body">
+          <strong style="color:#81C784">成功：</strong><br>
+          产出丹药 → 随机品质（凡/良/上/极/绝）<br>
+          品质影响 BUFF 数值和持续时间<br><br>
+          <strong style="color:var(--md-sys-color-error)">失败：</strong><br>
+          产出药渣等失败产物
+        </div>
+      </div>
+      <div class="flow-arrow horizontal"><span class="material-symbols-outlined">arrow_forward</span></div>
+      <div class="flow-card mod-alchemy">
+        <span class="step-badge" style="background:var(--color-alchemy);color:#000">6</span>
+        <div class="card-header">
+          <div class="card-icon"><span class="material-symbols-outlined">military_tech</span></div>
+          <div class="card-title">经验结算</div>
+        </div>
+        <div class="card-body">
+          <ul>
+            <li>成功 → 正常经验</li>
+            <li>失败 → 少量经验</li>
+            <li>高品质 → 大量经验</li>
+            <li>经验 → 等级 → 境界</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="sub-title">丹药品质体系</div>
+  <div class="flow-row">
+    <div class="flow-card mod-alchemy" style="text-align:center;min-width:100px">
+      <div style="font-size:24px">⚪</div>
+      <div class="card-title" style="font-size:14px">凡品</div>
+    </div>
+    <div class="flow-arrow horizontal"><span class="material-symbols-outlined">arrow_forward</span></div>
+    <div class="flow-card mod-alchemy" style="text-align:center;min-width:100px">
+      <div style="font-size:24px">🟢</div>
+      <div class="card-title" style="font-size:14px">良品</div>
+    </div>
+    <div class="flow-arrow horizontal"><span class="material-symbols-outlined">arrow_forward</span></div>
+    <div class="flow-card mod-alchemy" style="text-align:center;min-width:100px">
+      <div style="font-size:24px">🔵</div>
+      <div class="card-title" style="font-size:14px">上品</div>
+    </div>
+    <div class="flow-arrow horizontal"><span class="material-symbols-outlined">arrow_forward</span></div>
+    <div class="flow-card mod-alchemy" style="text-align:center;min-width:100px">
+      <div style="font-size:24px">🟣</div>
+      <div class="card-title" style="font-size:14px">极品</div>
+    </div>
+    <div class="flow-arrow horizontal"><span class="material-symbols-outlined">arrow_forward</span></div>
+    <div class="flow-card mod-alchemy" style="text-align:center;min-width:100px">
+      <div style="font-size:24px">🔴</div>
+      <div class="card-title" style="font-size:14px">绝品</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- TAB: GUI 界面 -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="page-section" id="tab-gui">
+  <div class="section-header">
+    <div class="icon-circle" style="background:var(--color-gui-bg);color:var(--color-gui)">
+      <span class="material-symbols-outlined">dashboard</span>
+    </div>
+    <div>
+      <h2>GUI 界面设计</h2>
+      <p>总菜单 → 图鉴 / 个人信息 / 仓库</p>
+    </div>
+  </div>
+
+  <!-- Main Menu -->
+  <div class="sub-title">总菜单 (3×9)</div>
+  <div class="sub-desc">A = 图鉴菜单 | B = 个人信息 | C = 仓库菜单</div>
+  <div class="gui-grid g3x9">
+    <div class="gui-slot deco">X</div><div class="gui-slot deco">X</div><div class="gui-slot deco">X</div><div class="gui-slot deco">X</div><div class="gui-slot deco">X</div><div class="gui-slot deco">X</div><div class="gui-slot deco">X</div><div class="gui-slot deco">X</div><div class="gui-slot deco">X</div>
+    <div class="gui-slot deco">X</div><div class="gui-slot deco">X</div><div class="gui-slot func-a">A</div><div class="gui-slot deco">X</div><div class="gui-slot func-b">B</div><div class="gui-slot deco">X</div><div class="gui-slot func-c">C</div><div class="gui-slot deco">X</div><div class="gui-slot deco">X</div>
+    <div class="gui-slot deco">X</div><div class="gui-slot deco">X</div><div class="gui-slot deco">X</div><div class="gui-slot deco">X</div><div class="gui-slot deco">X</div><div class="gui-slot deco">X</div><div class="gui-slot deco">X</div><div class="gui-slot deco">X</div><div class="gui-slot deco">X</div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Personal Info Menu -->
+  <div class="sub-title">个人信息菜单 (5×9)</div>
+  <div class="sub-desc">A = 种地信息 | B = 种地属性 | C = 种地突破 | D = 炼丹信息 | E = 炼丹属性 | F = 炼丹突破</div>
+  <div class="gui-grid g5x9">
+    <div class="gui-slot deco">X</div><div class="gui-slot deco">X</div><div class="gui-slot deco">X</div><div class="gui-slot deco">X</div><div class="gui-slot deco">X</div><div class="gui-slot deco">X</div><div class="gui-slot deco">X</div><div class="gui-slot deco">X</div><div class="gui-slot deco">X</div>
+    <div class="gui-slot deco">X</div><div class="gui-slot deco">X</div><div class="gui-slot func-a">A</div><div class="gui-slot deco">X</div><div class="gui-slot func-b">B</div><div class="gui-slot deco">X</div><div class="gui-slot func-c">C</div><div class="gui-slot deco">X</div><div class="gui-slot deco">X</div>
+    <div class="gui-slot deco">X</div><div class="gui-slot deco">X</div><div class="gui-slot deco">X</div><div class="gui-slot deco">X</div><div class="gui-slot deco">X</div><div class="gui-slot deco">X</div><div class="gui-slot deco">X</div><div class="gui-slot deco">X</div><div class="gui-slot deco">X</div>
+    <div class="gui-slot deco">X</div><div class="gui-slot deco">X</div><div class="gui-slot func-d">D</div><div class="gui-slot deco">X</div><div class="gui-slot func-e">E</div><div class="gui-slot deco">X</div><div class="gui-slot func-f">F</div><div class="gui-slot deco">X</div><div class="gui-slot deco">X</div>
+    <div class="gui-slot deco">X</div><div class="gui-slot deco">X</div><div class="gui-slot deco">X</div><div class="gui-slot deco">X</div><div class="gui-slot deco">X</div><div class="gui-slot deco">X</div><div class="gui-slot deco">X</div><div class="gui-slot deco">X</div><div class="gui-slot deco">X</div>
+  </div>
+
+  <div class="flow-row" style="margin-top:16px">
+    <div class="flow-card mod-crop">
+      <div class="card-title" style="font-size:14px">A 种地角色信息</div>
+      <div class="card-body" style="font-size:12px">
+        玩家ID<br>种地等级: Lv.1<br>种地境界: 一品灵农<br>经验进度: (0/100)
+      </div>
+    </div>
+    <div class="flow-card mod-farm">
+      <div class="card-title" style="font-size:14px">B 种地属性加成</div>
+      <div class="card-body" style="font-size:12px">
+        等级加成: 生长速度+X%<br>境界加成: 生长速度+X%<br>预留AP属性接口
+      </div>
+    </div>
+    <div class="flow-card mod-alchemy">
+      <div class="card-title" style="font-size:14px">C 种地突破</div>
+      <div class="card-body" style="font-size:12px">
+        突破要求:<br>等级:10级<br>材料: MM/NI物品<br>成功率: XX%
+      </div>
+    </div>
+  </div>
+  <div class="flow-row" style="margin-top:8px">
+    <div class="flow-card mod-item">
+      <div class="card-title" style="font-size:14px">D 炼丹角色信息</div>
+      <div class="card-body" style="font-size:12px">
+        玩家ID<br>炼丹等级: Lv.1<br>炼丹境界: 一品丹师<br>经验进度: (0/100)
+      </div>
+    </div>
+    <div class="flow-card mod-gui">
+      <div class="card-title" style="font-size:14px">E 炼丹属性加成</div>
+      <div class="card-body" style="font-size:12px">
+        等级加成: 成丹率+X%<br>境界加成: 品质+X%<br>预留AP属性接口
+      </div>
+    </div>
+    <div class="flow-card mod-soil">
+      <div class="card-title" style="font-size:14px">F 炼丹突破</div>
+      <div class="card-body" style="font-size:12px">
+        突破要求:<br>等级:10级<br>材料: MM/NI物品<br>成功率: XX%
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Compendium -->
+  <div class="sub-title">图鉴系统 (9 类)</div>
+  <div class="flow-row">
+    <div class="flow-card mod-crop"><div class="card-title" style="font-size:13px">🌱 种子图鉴</div></div>
+    <div class="flow-card mod-crop"><div class="card-title" style="font-size:13px">🌾 作物图鉴</div></div>
+    <div class="flow-card mod-soil"><div class="card-title" style="font-size:13px">🟫 土壤图鉴</div></div>
+    <div class="flow-card mod-crop"><div class="card-title" style="font-size:13px">💧 肥料图鉴</div></div>
+    <div class="flow-card mod-farm"><div class="card-title" style="font-size:13px">🔧 工具图鉴</div></div>
+  </div>
+  <div class="flow-row" style="margin-top:8px">
+    <div class="flow-card mod-alchemy"><div class="card-title" style="font-size:13px">📜 丹方图鉴</div></div>
+    <div class="flow-card mod-alchemy"><div class="card-title" style="font-size:13px">🏺 丹炉图鉴</div></div>
+    <div class="flow-card mod-alchemy"><div class="card-title" style="font-size:13px">🔥 丹火图鉴</div></div>
+    <div class="flow-card mod-alchemy"><div class="card-title" style="font-size:13px">💊 丹药图鉴</div></div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Storage -->
+  <div class="sub-title">仓库系统</div>
+  <div class="sub-desc">按类独立存储 | 每格64个 | 无限翻页 | 自动拾取权限 + 指令开关</div>
+  <div class="flow-row">
+    <div class="flow-card mod-item"><div class="card-title" style="font-size:13px">📦 作物仓库</div></div>
+    <div class="flow-card mod-item"><div class="card-title" style="font-size:13px">📦 土壤仓库</div></div>
+    <div class="flow-card mod-item"><div class="card-title" style="font-size:13px">📦 肥料仓库</div></div>
+    <div class="flow-card mod-item"><div class="card-title" style="font-size:13px">📦 工具仓库</div></div>
+  </div>
+  <div class="flow-row" style="margin-top:8px">
+    <div class="flow-card mod-item"><div class="card-title" style="font-size:13px">📦 丹方仓库</div></div>
+    <div class="flow-card mod-item"><div class="card-title" style="font-size:13px">📦 丹炉仓库</div></div>
+    <div class="flow-card mod-item"><div class="card-title" style="font-size:13px">📦 丹火仓库</div></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!-- TAB: 数据流 -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="page-section" id="tab-data">
+  <div class="section-header">
+    <div class="icon-circle" style="background:var(--md-sys-color-tertiary-container);color:var(--md-sys-color-on-tertiary-container)">
+      <span class="material-symbols-outlined">account_tree</span>
+    </div>
+    <div>
+      <h2>数据流总览</h2>
+      <p>玩家操作 → 系统处理 → 数据存储 全链路</p>
+    </div>
+  </div>
+
+  <!-- Player Action Data Flow -->
+  <div class="sub-title">种植全链路数据流</div>
+  <div class="flow-container">
+    <div class="flow-row">
+      <div class="flow-card mod-crop">
+        <div class="card-title" style="font-size:14px">🧑 玩家操作</div>
+        <div class="card-body">
+          <ul>
+            <li>右键土壤：播种</li>
+            <li>右键土壤（空手）：查看信息</li>
+            <li>右键肥料→土壤：施肥</li>
+            <li>左键作物：一次性收获</li>
+            <li>右键作物：留种收获</li>
+          </ul>
+        </div>
+      </div>
+      <div class="flow-arrow horizontal"><span class="material-symbols-outlined">arrow_forward</span></div>
+      <div class="flow-card mod-farm">
+        <div class="card-title" style="font-size:14px">⚙ 系统处理</div>
+        <div class="card-body">
+          <ul>
+            <li>校验土壤类型 / 品质</li>
+            <li>校验玩家境界 / 等级</li>
+            <li>计算生长速度倍率</li>
+            <li>计算留种概率</li>
+            <li>计算掉落品质 / 数量</li>
+            <li>结算经验</li>
+          </ul>
+        </div>
+      </div>
+      <div class="flow-arrow horizontal"><span class="material-symbols-outlined">arrow_forward</span></div>
+      <div class="flow-card mod-item">
+        <div class="card-title" style="font-size:14px">💾 数据写入</div>
+        <div class="card-body">
+          <ul>
+            <li>土壤状态（PDC / 数据库）</li>
+            <li>玩家经验 / 等级 / 境界</li>
+            <li>仓库物品数据</li>
+            <li>方块外观变更</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="sub-title">炼丹全链路数据流</div>
+  <div class="flow-container">
+    <div class="flow-row">
+      <div class="flow-card mod-alchemy">
+        <div class="card-title" style="font-size:14px">🧑 玩家操作</div>
+        <div class="card-body">
+          <ul>
+            <li>打开炼丹 GUI</li>
+            <li>选择丹方</li>
+            <li>设置丹炉 + 丹火</li>
+            <li>放入材料</li>
+            <li>点击"开始炼丹"</li>
+          </ul>
+        </div>
+      </div>
+      <div class="flow-arrow horizontal"><span class="material-symbols-outlined">arrow_forward</span></div>
+      <div class="flow-card mod-alchemy">
+        <div class="card-title" style="font-size:14px">⚙ 系统处理</div>
+        <div class="card-body">
+          <ul>
+            <li>匹配丹方配方</li>
+            <li>计算成丹率</li>
+            <li>随机成功/失败</li>
+            <li>成功 → 随机品质</li>
+            <li>消耗材料</li>
+            <li>结算炼丹经验</li>
+          </ul>
+        </div>
+      </div>
+      <div class="flow-arrow horizontal"><span class="material-symbols-outlined">arrow_forward</span></div>
+      <div class="flow-card mod-item">
+        <div class="card-title" style="font-size:14px">💾 数据写入</div>
+        <div class="card-body">
+          <ul>
+            <li>产出丹药/药渣 → 仓库或背包</li>
+            <li>玩家炼丹经验 / 等级 / 境界</li>
+            <li>消耗的材料扣减</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="sub-title">持久化存储方案</div>
+  <table class="md-table">
+    <thead><tr><th>数据类型</th><th>存储方式</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>土壤状态</td><td>方块 PersistentDataContainer</td><td>跟随方块，破坏即清</td></tr>
+      <tr><td>玩家进度</td><td>YAML / SQLite</td><td>经验/等级/境界/仓库</td></tr>
+      <tr><td>物品配置</td><td>YAML 配置文件</td><td>热重载支持</td></tr>
+      <tr><td>仓库数据</td><td>玩家数据文件</td><td>按分类独立存储</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ═══ Tab Switch Script ═══ -->
+<script>
+document.querySelectorAll('.nav-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.page-section').forEach(s => s.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('tab-' + tab.dataset.tab).classList.add('active');
+  });
+});
+</script>
+
+</body>
+</html>

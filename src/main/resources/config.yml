@@ -1,0 +1,16 @@
+# ═══════════════════════════════════════
+# SpiritCraft - 自定义种地与炼丹系统
+# ═══════════════════════════════════════
+
+settings:
+  # 生长检测间隔(tick), 20tick=1秒
+  growth-check-interval: 100
+  # 生长速度总倍率上限
+  max-growth-multiplier: 5.0
+  # 成丹率上限
+  max-alchemy-success-rate: 0.8
+  # 数据自动保存间隔(分钟)
+  auto-save-interval: 5
+
+messages:
+  prefix: "<gradient:#88C0D0:#A3BE8C>[灵植阁]</gradient> "

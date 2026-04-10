@@ -1,0 +1,57 @@
+# 作物: 灵蔗 (竖向多格型)
+id: spirit_cane
+name: "<aqua>灵蔗</aqua>"
+growth-type: VERTICAL_STACK
+
+seed:
+  material: SUGAR_CANE
+  custom-model-data: 101
+  item-source: VANILLA
+  item-id: ""
+
+stages:
+  - SUGAR_CANE
+stage-data:
+  - 0
+max-height: 4
+base-growth-time: 240
+
+conditions:
+  need-moisture: true
+  moisture-radius: 1
+  need-light: true
+  min-light-level: 9
+  need-air-above: true
+  support-blocks: []
+  world-whitelist: []
+  world-blacklist: []
+
+required-soil-type: SPIRIT_SOIL
+
+harvest:
+  left-click: true
+  right-click-regrow: true
+  regrow-stage: 0
+  base-seed-retention: 0.8
+
+drops:
+  - item: spirit_cane_product
+    material: SUGAR_CANE
+    custom-model-data: 101
+    item-source: VANILLA
+    min-amount: 1
+    max-amount: 2
+
+quality-chances:
+  COMMON: 0.55
+  GOOD: 0.25
+  EXCELLENT: 0.15
+  SUPREME: 0.04
+  LEGENDARY: 0.01
+
+exp:
+  plant: 5
+  harvest-base: 8
+  harvest-per-quality-tier: 4
+
+required-farming-realm: 0

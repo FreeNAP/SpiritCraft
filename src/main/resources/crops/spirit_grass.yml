@@ -1,0 +1,83 @@
+# ═══════════════════════════════════════
+# 作物: 灵草
+# ═══════════════════════════════════════
+
+id: spirit_grass
+name: "<green>灵草</green>"
+growth-type: SINGLE_STAGE    # SINGLE_STAGE / VERTICAL_STACK / VINE_FRUIT / ATTACHED_SIDE
+
+# 种子物品
+seed:
+  material: WHEAT_SEEDS
+  custom-model-data: 100
+  item-source: VANILLA
+  item-id: ""
+
+# 生长阶段 (方块材质)
+stages:
+  - WHEAT         # stage 0
+  - WHEAT         # stage 1
+  - WHEAT         # stage 2
+  - WHEAT         # stage 3 (成熟)
+stage-data:
+  - 0
+  - 2
+  - 4
+  - 7
+
+# 生长时间(秒), 基础成熟时间
+base-growth-time: 300
+
+# 生长条件
+conditions:
+  need-moisture: true
+  moisture-radius: 4
+  need-light: true
+  min-light-level: 9
+  need-air-above: true
+  support-blocks: []
+  world-whitelist: []
+  world-blacklist: []
+
+# 土壤类型要求
+required-soil-type: SPIRIT_SOIL
+
+# 收获配置
+harvest:
+  left-click: true
+  right-click-regrow: true
+  regrow-stage: 0
+  base-seed-retention: 0.7
+
+# 掉落物
+drops:
+  - item: spirit_grass_product
+    material: SHORT_GRASS
+    custom-model-data: 100
+    item-source: VANILLA
+    min-amount: 1
+    max-amount: 3
+  - item: spirit_grass_seed
+    material: WHEAT_SEEDS
+    custom-model-data: 100
+    item-source: VANILLA
+    min-amount: 0
+    max-amount: 2
+    chance: 0.5
+
+# 品质概率 (base, 可受土壤/肥料/工具加成)
+quality-chances:
+  COMMON: 0.50
+  GOOD: 0.30
+  EXCELLENT: 0.15
+  SUPREME: 0.04
+  LEGENDARY: 0.01
+
+# 经验
+exp:
+  plant: 5
+  harvest-base: 10
+  harvest-per-quality-tier: 5
+
+# 种地境界要求 (0=无要求)
+required-farming-realm: 0

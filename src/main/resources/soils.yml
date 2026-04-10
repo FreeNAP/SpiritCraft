@@ -1,0 +1,70 @@
+# ═══════════════════════════════════════
+# 土壤配置
+# ═══════════════════════════════════════
+
+soils:
+  low_spirit_soil:
+    name: "<green>下品灵土</green>"
+    type: SPIRIT_SOIL        # SPIRIT_SOIL / SPIRIT_SAND / SPIRIT_WOOD
+    quality: LOW             # LOW / MEDIUM / HIGH / SUPREME
+    material: FARMLAND
+    custom-model-data: 0
+    growth-speed-bonus: 0.0
+    yield-bonus: 0.0
+    quality-bonus: 0.0
+    required-farming-realm: 0
+
+  medium_spirit_soil:
+    name: "<green>中品灵土</green>"
+    type: SPIRIT_SOIL
+    quality: MEDIUM
+    material: FARMLAND
+    custom-model-data: 1
+    growth-speed-bonus: 0.15
+    yield-bonus: 0.1
+    quality-bonus: 0.05
+    required-farming-realm: 1
+
+  high_spirit_soil:
+    name: "<gold>上品灵土</gold>"
+    type: SPIRIT_SOIL
+    quality: HIGH
+    material: FARMLAND
+    custom-model-data: 2
+    growth-speed-bonus: 0.3
+    yield-bonus: 0.2
+    quality-bonus: 0.1
+    required-farming-realm: 3
+
+  supreme_spirit_soil:
+    name: "<light_purple>极品灵土</light_purple>"
+    type: SPIRIT_SOIL
+    quality: SUPREME
+    material: FARMLAND
+    custom-model-data: 3
+    growth-speed-bonus: 0.5
+    yield-bonus: 0.35
+    quality-bonus: 0.2
+    required-farming-realm: 5
+
+  low_spirit_sand:
+    name: "<yellow>下品灵沙</yellow>"
+    type: SPIRIT_SAND
+    quality: LOW
+    material: SAND
+    custom-model-data: 0
+    growth-speed-bonus: 0.0
+    yield-bonus: 0.0
+    quality-bonus: 0.0
+    required-farming-realm: 0
+
+  low_spirit_wood:
+    name: "<dark_green>下品灵木</dark_green>"
+    type: SPIRIT_WOOD
+    quality: LOW
+    material: OAK_LOG
+    custom-model-data: 0
+    growth-speed-bonus: 0.0
+    yield-bonus: 0.0
+    quality-bonus: 0.0
+    required-farming-realm: 0

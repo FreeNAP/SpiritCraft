@@ -1,0 +1,40 @@
+# ═══════════════════════════════════════
+# 工具配置
+# ═══════════════════════════════════════
+
+tools:
+  basic_hoe:
+    name: "<green>灵锄</green>"
+    material: IRON_HOE
+    custom-model-data: 0
+    item-source: VANILLA
+    item-id: ""
+    drop-multiplier: 0.0
+    double-drop-chance: 0.0
+    exp-bonus: 0.0
+    quality-bonus: 0.0
+    seed-retention-bonus: 0.05
+
+  advanced_hoe:
+    name: "<gold>上品灵锄</gold>"
+    material: DIAMOND_HOE
+    custom-model-data: 1
+    item-source: VANILLA
+    item-id: ""
+    drop-multiplier: 0.1
+    double-drop-chance: 0.05
+    exp-bonus: 0.1
+    quality-bonus: 0.05
+    seed-retention-bonus: 0.1
+
+  supreme_hoe:
+    name: "<light_purple>极品灵锄</light_purple>"
+    material: NETHERITE_HOE
+    custom-model-data: 2
+    item-source: VANILLA
+    item-id: ""
+    drop-multiplier: 0.25
+    double-drop-chance: 0.1
+    exp-bonus: 0.2
+    quality-bonus: 0.1
+    seed-retention-bonus: 0.15

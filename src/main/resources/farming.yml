@@ -1,0 +1,130 @@
+# ═══════════════════════════════════════
+# 种地成长系统配置
+# ═══════════════════════════════════════
+
+farming:
+  # 等级配置
+  levels:
+    max-level: 100
+    # 每级所需经验公式: base + level * per-level
+    exp-base: 100
+    exp-per-level: 50
+    # 每级加成
+    growth-speed-per-level: 0.005
+    exp-gain-per-level: 0.01
+
+  # 境界配置
+  realms:
+    - id: realm_1
+      name: "<green>一品灵农</green>"
+      required-level: 10
+      breakthrough-chance: 0.8
+      breakthrough-cost:
+        money: 100
+        items: []
+      bonuses:
+        growth-speed: 0.05
+        seed-retention: 0.02
+        quality-bonus: 0.02
+        exp-bonus: 0.05
+
+    - id: realm_2
+      name: "<green>二品灵农</green>"
+      required-level: 20
+      breakthrough-chance: 0.7
+      breakthrough-cost:
+        money: 500
+        items: []
+      bonuses:
+        growth-speed: 0.10
+        seed-retention: 0.05
+        quality-bonus: 0.05
+        exp-bonus: 0.10
+
+    - id: realm_3
+      name: "<gold>三品灵农</gold>"
+      required-level: 30
+      breakthrough-chance: 0.6
+      breakthrough-cost:
+        money: 2000
+        items: []
+      bonuses:
+        growth-speed: 0.15
+        seed-retention: 0.08
+        quality-bonus: 0.08
+        exp-bonus: 0.15
+
+    - id: realm_4
+      name: "<gold>四品灵农</gold>"
+      required-level: 40
+      breakthrough-chance: 0.5
+      breakthrough-cost:
+        money: 5000
+        items: []
+      bonuses:
+        growth-speed: 0.20
+        seed-retention: 0.10
+        quality-bonus: 0.10
+        exp-bonus: 0.20
+
+    - id: realm_5
+      name: "<light_purple>五品灵农</light_purple>"
+      required-level: 50
+      breakthrough-chance: 0.4
+      breakthrough-cost:
+        money: 10000
+        items: []
+      bonuses:
+        growth-speed: 0.30
+        seed-retention: 0.15
+        quality-bonus: 0.15
+        exp-bonus: 0.30
+
+# ═══════════════════════════════════════
+# 炼丹成长系统配置
+# ═══════════════════════════════════════
+
+alchemy-progression:
+  levels:
+    max-level: 100
+    exp-base: 100
+    exp-per-level: 50
+    success-rate-per-level: 0.003
+    exp-gain-per-level: 0.01
+
+  realms:
+    - id: alchemy_realm_1
+      name: "<green>一品丹师</green>"
+      required-level: 10
+      breakthrough-chance: 0.8
+      breakthrough-cost:
+        money: 100
+        items: []
+      bonuses:
+        success-rate: 0.03
+        quality-bonus: 0.02
+        exp-bonus: 0.05
+
+    - id: alchemy_realm_2
+      name: "<green>二品丹师</green>"
+      required-level: 20
+      breakthrough-chance: 0.7
+      breakthrough-cost:
+        money: 500
+        items: []
+      bonuses:
+        success-rate: 0.06
+        quality-bonus: 0.05
+        exp-bonus: 0.10
+
+    - id: alchemy_realm_3
+      name: "<gold>三品丹师</gold>"
+      required-level: 30
+      breakthrough-chance: 0.6
+      breakthrough-cost:
+        money: 2000
+        items: []
+      bonuses:
+        success-rate: 0.10
+        quality-bonus: 0.08
+        exp-bonus: 0.15

@@ -1,0 +1,43 @@
+# ═══════════════════════════════════════
+# 肥料配置
+# ═══════════════════════════════════════
+
+fertilizers:
+  basic_fertilizer:
+    name: "<green>初级肥料</green>"
+    material: BONE_MEAL
+    custom-model-data: 0
+    item-source: VANILLA      # VANILLA / MM / NI
+    item-id: ""
+    duration-type: COUNT      # COUNT / PERMANENT
+    duration-count: 5
+    growth-speed-bonus: 0.1
+    yield-bonus: 0.0
+    quality-bonus: 0.0
+    seed-retention-bonus: 0.0
+
+  advanced_fertilizer:
+    name: "<gold>上品肥料</gold>"
+    material: BONE_MEAL
+    custom-model-data: 1
+    item-source: VANILLA
+    item-id: ""
+    duration-type: COUNT
+    duration-count: 10
+    growth-speed-bonus: 0.2
+    yield-bonus: 0.1
+    quality-bonus: 0.05
+    seed-retention-bonus: 0.05
+
+  eternal_fertilizer:
+    name: "<light_purple>永恒灵肥</light_purple>"
+    material: BONE_MEAL
+    custom-model-data: 2
+    item-source: VANILLA
+    item-id: ""
+    duration-type: PERMANENT
+    duration-count: -1
+    growth-speed-bonus: 0.3
+    yield-bonus: 0.2
+    quality-bonus: 0.1
+    seed-retention-bonus: 0.1

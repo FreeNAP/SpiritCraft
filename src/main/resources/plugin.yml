@@ -1,0 +1,29 @@
+name: SpiritCraft
+version: '${project.version}'
+main: com.spiritcraft.SpiritCraftPlugin
+api-version: '1.21'
+description: 自定义种地与炼丹系统
+authors: [SpiritCraft Team]
+
+softdepend:
+  - MythicMobs
+  - NeigeItems
+  - AttributePlus
+
+commands:
+  spiritcraft:
+    description: SpiritCraft 主指令
+    aliases: [sc, spirit]
+    permission: spiritcraft.command
+    usage: /spiritcraft <子命令>
+
+permissions:
+  spiritcraft.command:
+    description: 使用 SpiritCraft 基础指令
+    default: true
+  spiritcraft.admin:
+    description: 管理员权限
+    default: op
+  spiritcraft.autopickup:
+    description: 自动拾取权限
+    default: true

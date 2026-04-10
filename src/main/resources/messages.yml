@@ -1,0 +1,35 @@
+# ═══════════════════════════════════════
+# 消息配置 (MiniMessage 格式)
+# ═══════════════════════════════════════
+
+prefix: "<gradient:#88C0D0:#A3BE8C>[灵植阁]</gradient> "
+
+soil-info: "{soil_name} <gray>|</gray> 类型:{soil_type} <gray>|</gray> {moisture}"
+fertilizer-info: "{fertilizer_name} <gray>|</gray> 剩余次数:{remaining}"
+crop-info: "{crop_name} <gray>|</gray> {progress}% ({status})"
+
+harvest-success: "<green>收获了 {amount}x {item}!</green>"
+harvest-seed-retained: "<green>留种成功!</green>"
+harvest-seed-lost: "<red>留种失败, 作物消失了...</red>"
+
+plant-success: "<green>成功种植了 {crop}!</green>"
+plant-fail-soil: "<red>这个土壤不适合种植该作物!</red>"
+plant-fail-realm: "<red>你的种地境界不足!</red>"
+
+fertilize-success: "<green>成功施肥: {fertilizer}!</green>"
+fertilize-replace: "<yellow>已替换旧肥料为: {fertilizer}</yellow>"
+
+exp-gain: "<gold>+{amount} 种地经验</gold>"
+level-up: "<gold>种地等级提升至 Lv.{level}!</gold>"
+breakthrough-success: "<light_purple>恭喜! 突破成功, 进入 {realm}!</light_purple>"
+breakthrough-fail: "<red>突破失败, 材料已消耗...</red>"
+
+alchemy-success: "<green>炼丹成功! 获得 {amount}x {pill} ({quality})</green>"
+alchemy-fail: "<red>炼丹失败... 获得药渣</red>"
+alchemy-exp-gain: "<gold>+{amount} 炼丹经验</gold>"
+alchemy-level-up: "<gold>炼丹等级提升至 Lv.{level}!</gold>"
+
+autopickup-on: "<green>自动拾取已开启</green>"
+autopickup-off: "<red>自动拾取已关闭</red>"
+
+reload-success: "<green>配置重载完成!</green>"

@@ -1,0 +1,90 @@
+# ═══════════════════════════════════════
+# 炼丹系统配置
+# ═══════════════════════════════════════
+
+# 丹炉
+furnaces:
+  basic_furnace:
+    name: "<green>铜丹炉</green>"
+    material: CAULDRON
+    custom-model-data: 200
+    item-source: VANILLA
+    success-rate-bonus: 0.0
+    required-alchemy-realm: 0
+
+  advanced_furnace:
+    name: "<gold>银丹炉</gold>"
+    material: CAULDRON
+    custom-model-data: 201
+    item-source: VANILLA
+    success-rate-bonus: 0.05
+    required-alchemy-realm: 1
+
+# 丹火
+fires:
+  basic_fire:
+    name: "<red>凡火</red>"
+    material: BLAZE_POWDER
+    custom-model-data: 210
+    item-source: VANILLA
+    success-rate-bonus: 0.0
+    quality-bonus: 0.0
+    required-alchemy-realm: 0
+
+  spirit_fire:
+    name: "<gold>灵火</gold>"
+    material: BLAZE_POWDER
+    custom-model-data: 211
+    item-source: VANILLA
+    success-rate-bonus: 0.03
+    quality-bonus: 0.05
+    required-alchemy-realm: 1
+
+# 丹方
+recipes:
+  recovery_pill:
+    name: "<green>回灵丹</green>"
+    base-success-rate: 0.5
+    output:
+      material: POTION
+      custom-model-data: 300
+      item-source: VANILLA
+      min-amount: 1
+      max-amount: 3
+    materials:
+      - id: spirit_grass_product
+        material: SHORT_GRASS
+        custom-model-data: 100
+        item-source: VANILLA
+        amount: 3
+    exp:
+      success: 20
+      fail: 5
+      per-quality-tier: 10
+    required-alchemy-realm: 0
+
+  strength_pill:
+    name: "<gold>力量丹</gold>"
+    base-success-rate: 0.35
+    output:
+      material: POTION
+      custom-model-data: 301
+      item-source: VANILLA
+      min-amount: 1
+      max-amount: 2
+    materials:
+      - id: spirit_grass_product
+        material: SHORT_GRASS
+        custom-model-data: 100
+        item-source: VANILLA
+        amount: 5
+      - id: spirit_cane_product
+        material: SUGAR_CANE
+        custom-model-data: 101
+        item-source: VANILLA
+        amount: 3
+    exp:
+      success: 40
+      fail: 10
+      per-quality-tier: 20
+    required-alchemy-realm: 1

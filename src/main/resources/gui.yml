@@ -1,0 +1,140 @@
+# ═══════════════════════════════════════
+# GUI 配置
+# ═══════════════════════════════════════
+
+main-menu:
+  title: "<gradient:#88C0D0:#A3BE8C>灵植阁</gradient>"
+  rows: 3
+  filler:
+    material: BLACK_STAINED_GLASS_PANE
+    name: " "
+  buttons:
+    compendium:
+      slot: 11
+      material: BOOK
+      name: "<green>图鉴</green>"
+      lore:
+        - "<gray>查看所有物品图鉴</gray>"
+    personal:
+      slot: 13
+      material: PLAYER_HEAD
+      name: "<gold>个人信息</gold>"
+      lore:
+        - "<gray>查看你的种地/炼丹信息</gray>"
+    storage:
+      slot: 15
+      material: CHEST
+      name: "<aqua>仓库</aqua>"
+      lore:
+        - "<gray>管理你的灵植物品</gray>"
+
+personal-menu:
+  title: "<gold>个人信息</gold>"
+  rows: 5
+  buttons:
+    farming-info:
+      slot: 11
+      material: WHEAT
+      name: "<green>种地角色信息</green>"
+    farming-bonus:
+      slot: 13
+      material: GOLDEN_CARROT
+      name: "<yellow>种地属性加成</yellow>"
+    farming-breakthrough:
+      slot: 15
+      material: NETHER_STAR
+      name: "<light_purple>种地突破</light_purple>"
+    alchemy-info:
+      slot: 29
+      material: BREWING_STAND
+      name: "<green>炼丹角色信息</green>"
+    alchemy-bonus:
+      slot: 31
+      material: BLAZE_POWDER
+      name: "<yellow>炼丹属性加成</yellow>"
+    alchemy-breakthrough:
+      slot: 33
+      material: NETHER_STAR
+      name: "<light_purple>炼丹突破</light_purple>"
+
+compendium-menu:
+  title: "<green>图鉴</green>"
+  rows: 4
+  buttons:
+    seeds:
+      slot: 10
+      material: WHEAT_SEEDS
+      name: "<green>种子图鉴</green>"
+    crops:
+      slot: 11
+      material: WHEAT
+      name: "<green>作物图鉴</green>"
+    soils:
+      slot: 12
+      material: FARMLAND
+      name: "<#A1887F>土壤图鉴</#A1887F>"
+    fertilizers:
+      slot: 13
+      material: BONE_MEAL
+      name: "<aqua>肥料图鉴</aqua>"
+    tools:
+      slot: 14
+      material: IRON_HOE
+      name: "<yellow>工具图鉴</yellow>"
+    recipes:
+      slot: 15
+      material: PAPER
+      name: "<light_purple>丹方图鉴</light_purple>"
+    furnaces:
+      slot: 16
+      material: CAULDRON
+      name: "<light_purple>丹炉图鉴</light_purple>"
+    fires:
+      slot: 19
+      material: BLAZE_POWDER
+      name: "<red>丹火图鉴</red>"
+    pills:
+      slot: 20
+      material: POTION
+      name: "<light_purple>丹药图鉴</light_purple>"
+
+storage-menu:
+  title: "<aqua>仓库</aqua>"
+  rows: 4
+  categories:
+    crops:
+      slot: 10
+      material: WHEAT
+      name: "<green>作物仓库</green>"
+    soils:
+      slot: 11
+      material: FARMLAND
+      name: "<#A1887F>土壤仓库</#A1887F>"
+    fertilizers:
+      slot: 12
+      material: BONE_MEAL
+      name: "<aqua>肥料仓库</aqua>"
+    tools:
+      slot: 13
+      material: IRON_HOE
+      name: "<yellow>工具仓库</yellow>"
+    recipes:
+      slot: 14
+      material: PAPER
+      name: "<light_purple>丹方仓库</light_purple>"
+    furnaces:
+      slot: 15
+      material: CAULDRON
+      name: "<light_purple>丹炉仓库</light_purple>"
+    fires:
+      slot: 16
+      material: BLAZE_POWDER
+      name: "<red>丹火仓库</red>"
+
+storage-page:
+  title: "<aqua>{category}仓库 - 第{page}页</aqua>"
+  rows: 6
+  item-slots: [0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44]
+  prev-page-slot: 48
+  next-page-slot: 50
+  back-slot: 49
